@@ -6,8 +6,10 @@ const {
     getCategories
 } = require("../controllers/categoryController");
 
-router.post("/categories", addCategory);
 
-router.get("/categories", getCategories);
+router.post("/", addCategory);
+
+router.get("/", getCategories);
+
 
 module.exports = router;

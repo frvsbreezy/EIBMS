@@ -4,15 +4,25 @@ const db = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const productRoutes = require("./routes/productRoutes");
+const supplierRoutes = require("./routes/supplierRoutes");
+const purchaseRoutes = require("./routes/purchaseRoutes");
+const saleRoutes = require("./routes/saleRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const reportRoutes = require("./routes/reportRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-app.use(userRoutes);
-app.use(categoryRoutes);
-app.use(productRoutes);
+app.use("/users", userRoutes);
+app.use("/categories", categoryRoutes);
+app.use("/products", productRoutes);
+app.use("/suppliers", supplierRoutes);
+app.use("/purchases", purchaseRoutes);
+app.use("/sales", saleRoutes);
+app.use("/customers", customerRoutes);
+app.use("/reports", reportRoutes);
 
 app.get("/", (req, res) => {
     res.send("EIBMS Backend Server is running!");
